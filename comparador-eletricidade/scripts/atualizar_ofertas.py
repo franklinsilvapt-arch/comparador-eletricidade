@@ -372,7 +372,10 @@ def main():
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import fontes_extra
-            ofertas, erros_sites = fontes_extra.aplicar(ofertas, omie_ref=dados.get("omie_ref"))
+            avisos_sites = []
+            ofertas, erros_sites = fontes_extra.aplicar(ofertas, omie_ref=dados.get("omie_ref"), avisos=avisos_sites)
+            for a in avisos_sites:
+                aviso("FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS:", a)
             for e in erros_sites:
                 aviso("FONTE DO SITE FALHOU:", e)
             if erros_sites and not erro:

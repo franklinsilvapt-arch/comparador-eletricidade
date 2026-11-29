@@ -11,8 +11,12 @@
 
 Tudo o que falhar fica registado em `erros` e o workflow termina com erro (aviso por email), mas as
 restantes ofertas sao publicadas na mesma. Nunca entra uma oferta com precos por confirmar.
+
+Excecao (Luzigas): o site as vezes devolve ao GitHub uma pagina anti-bot ("Um momento, por favor...") em vez do
+tarifario. Nesse caso ficam as ultimas ofertas lidas com sucesso (data/cache_sites.json), com a data dessa leitura,
+durante ate CACHE_MAX_DIAS dias. Passado esse prazo, as ofertas saem e conta como erro.
 """
-import io, re, urllib.request
+import io, json, os, re, urllib.request
 from datetime import date
 from html.parser import HTMLParser
 
@@ -526,9 +530,42 @@ def com_tentativas(fn, log, rotulo, n=3, espera=30):
             time.sleep(espera)
 
 
-def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, espera=30):
-    """Junta as ofertas em falta e retira as que nao batem com o site. Devolve (ofertas, erros)."""
-    erros, extra = [], []
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "cache_sites.json")
+CACHE_MAX_DIAS = 14
+
+
+def ler_cache(caminho):
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def da_cache(cache, chave, omie_ref, hoje):
+    """Ofertas guardadas da ultima leitura com sucesso, ou None se nao houver ou tiverem mais de CACHE_MAX_DIAS dias.
+    As indexadas so ficam se o OMIE de referencia for o mesmo com que foram calculadas."""
+    ent = cache.get(chave)
+    if not ent:
+        return None
+    lida = date.fromisoformat(ent["data"])
+    if (hoje - lida).days > CACHE_MAX_DIAS:
+        return None
+    novas = [dict(o) for o in ent["ofertas"] if not o["id"].endswith("_INDEX") or ent.get("omie_ref") == omie_ref]
+    for o in novas:
+        o["src"] = "site"
+        o["ini"] = lida.strftime("%d/%m/%Y")
+    return novas or None
+
+
+def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, espera=30, cache=CACHE, avisos=None,
+            hoje=None):
+    """Junta as ofertas em falta e retira as que nao batem com o site. Devolve (ofertas, erros).
+    Quando a Luzigas falha e ha ofertas guardadas recentes, usa-as e regista um aviso em `avisos` (nao conta como erro)."""
+    erros, extra, da_guarda = [], [], []
+    hoje = hoje or date.today()
+    guardado = ler_cache(cache) if cache else {}
+    guardado_alterado = False
     nomes_erse = {(o["c"], o["n"].lower()) for o in ofertas}
 
     def ja_na_erse(c, chave):
@@ -576,15 +613,32 @@ def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, esper
                                        log, f"Luzigás {nome}", espera=espera)
                 extra += novas
                 log(f"site: Luzigás {nome} ({len(novas)} ofertas)")
+                guardado[f"LUZIGAS:{chave}"] = {"data": hoje.isoformat(), "omie_ref": omie_ref, "ofertas": novas}
+                guardado_alterado = True
             except Exception as e:
-                erros.append(f"Luzigás {nome}: {e}")
+                antigas = da_cache(guardado, f"LUZIGAS:{chave}", omie_ref, hoje)
+                if antigas:
+                    da_guarda += antigas
+                    msg = (f"Luzigás {nome}: site indisponível ({str(e)[:160]}), ficam as {len(antigas)} ofertas "
+                           f"lidas a {antigas[0]['ini']}")
+                    log(f"site: {msg}")
+                    if avisos is not None:
+                        avisos.append(msg)
+                else:
+                    erros.append(f"Luzigás {nome}: {e}")
     else:
         log("site: sem OMIE de referencia, MUON e Luzigás ficam de fora")
 
-    hoje = date.today().strftime("%d/%m/%Y")
     for x in extra:
         x["src"] = "site"
-        x["ini"] = hoje
+        x["ini"] = hoje.strftime("%d/%m/%Y")
+    extra += da_guarda
+    if guardado_alterado and cache:
+        try:
+            with open(cache, "w", encoding="utf-8") as f:
+                json.dump(guardado, f, ensure_ascii=False, separators=(",", ":"))
+        except OSError as e:
+            log(f"site: nao foi possivel gravar {cache} ({e})")
 
     retirar = set()
     for c, chave, url, leitor in VALIDAR:
