@@ -1,10 +1,11 @@
-caso 3.45 kVA, 1900 kWh: 28 resultados do simulador
+caso 3.45 kVA, 1900 kWh: 25 resultados do simulador
 campos do resultado: ['Id', 'Oferta', 'PrecoAcesso', 'PrecoDescontoCondicionado', 'PrecoEnergia', 'PrecoOutrosServicos', 'PrecoTaxasImpostos', 'PrecoTotal']
 campos da oferta: ['CodOferta', 'Comercializador', 'CondicoesGeraisContrato', 'ContactoComercialTel', 'ContactoWEBouMAIL', 'Contrat_Elect', 'Contrat_Presen', 'Contrat_Telef', 'Contratacao', 'DataFimOferta', 'DataInicioOferta', 'DebitoDirecto', 'DescontoCondicionado', 'DescontoCondicionadoTexto', 'DescontosFixosTexto', 'DescontosPercentuaisTexto', 'Descricao', 'DuracaoContrato', 'Energia100Verde', 'FamiliasNumerosas', 'Faturacao', 'FichaPadronizada', 'Fidelizacao', 'Gas100Verde', 'IndexacaoSpot', 'Logotipo', 'MeiosAtendimento', 'ModoContratacao', 'ModoPagamento', 'Nome', 'NovosClientes', 'OutrasCondicoes', 'OutrosServicos', 'OutrosServicosTexto', 'Pagamento', 'ParceriasObrigatorias', 'PrecoTermoEnergiaGNIfDual', 'PrecoTermoFixo', 'PrecoTermoFixoGNIfDual', 'PrecoTermoenergia', 'PrecoTermoenergia2', 'PrecoTermoenergia3', 'PrecosFixos', 'PrecosFixosGNIfDual', 'PrecosIndexados', 'PrecosIndexadosGNIfDual', 'RestricoesAdicionais', 'RestricoesAdicionaisTexto', 'RevisaoPrecos', 'RevisaodePrecos', 'Segmento', 'ServicosAdicionaisObrigatoriosTexto', 'ServicosAdicionaisOpcionaisTexto', 'TarifaSocial', 'TextoERSE', 'TipoContagem', 'TipoFaturacao', 'TipoFidelizacao', 'TipoFornecimento', 'TipoOferta', 'Url', 'UrlComercializador']
-caso 6.9 kVA, 5000 kWh: 28 resultados do simulador
-caso 4.6 kVA, 3000 kWh: 28 resultados do simulador
-caso 1.15 kVA, 1000 kWh: 28 resultados do simulador
-ofertas com desconto de novo cliente em que a ERSE conta o desconto: 16
-ofertas com servicos obrigatorios comparadas sem o reembolso (a ERSE nao o conta): 8
-ofertas com reembolso igual ao IEC comparadas com a regra da ERSE (conta-o duas vezes): 4
-90 comparacoes, 0 fora da tolerancia de 0.1€
+caso 6.9 kVA, 5000 kWh: 25 resultados do simulador
+caso 4.6 kVA, 3000 kWh: 25 resultados do simulador
+caso 1.15 kVA, 1000 kWh: 25 resultados do simulador
+ofertas com desconto de novo cliente em que a ERSE conta o desconto: 8
+ofertas com servicos obrigatorios comparadas sem o reembolso (a ERSE nao o conta): 9
+ofertas com reembolso igual ao IEC comparadas com a regra da ERSE (conta-o duas vezes): 0
+81 comparacoes, 1 fora da tolerancia de 0.1€
+[5, 5000, "REPSOL_33", "REPSOL", "Tarifa Santander Eletricidade DD + FE + ", 1200.56, 1223.39, 1223.39, {"reemb": 22.86, "dNovo": 0, "serv": 83.88, "en": 712.25, "tf": 227.61}, {"r": [0.684, 0.02, 0.02, 2e-05], "cs": 83.88}, {"Id": "7", "PrecoAcesso": 428.91, "PrecoEnergia": 510.95, "PrecoTaxasImpostos": 212.05, "PrecoOutrosServicos": 68.2, "PrecoDescontoCondicionado": -19.55, "PrecoTotal": 1200.56}]
