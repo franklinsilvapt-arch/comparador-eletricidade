@@ -5,7 +5,7 @@ caso 6.9 kVA, 5000 kWh: 25 resultados do simulador
 caso 4.6 kVA, 3000 kWh: 25 resultados do simulador
 caso 1.15 kVA, 1000 kWh: 25 resultados do simulador
 ofertas com desconto de novo cliente em que a ERSE conta o desconto: 8
-ofertas com servicos obrigatorios comparadas sem o reembolso (a ERSE nao o conta): 9
+ofertas com servicos obrigatorios comparadas sem o reembolso (a ERSE nao o conta): 8
+ofertas com servicos obrigatorios em que a ERSE conta o reembolso: 1
 ofertas com reembolso igual ao IEC comparadas com a regra da ERSE (conta-o duas vezes): 0
-81 comparacoes, 1 fora da tolerancia de 0.1€
-[5, 5000, "REPSOL_33", "REPSOL", "Tarifa Santander Eletricidade DD + FE + ", 1200.56, 1223.39, 1223.39, {"reemb": 22.86, "dNovo": 0, "serv": 83.88, "en": 712.25, "tf": 227.61}, {"r": [0.684, 0.02, 0.02, 2e-05], "cs": 83.88}, {"Id": "7", "PrecoAcesso": 428.91, "PrecoEnergia": 510.95, "PrecoTaxasImpostos": 212.05, "PrecoOutrosServicos": 68.2, "PrecoDescontoCondicionado": -19.55, "PrecoTotal": 1200.56}]
+81 comparacoes, 0 fora da tolerancia de 0.1€
