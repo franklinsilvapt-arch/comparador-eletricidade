@@ -15,6 +15,8 @@ restantes ofertas sao publicadas na mesma. Nunca entra uma oferta com precos por
 Excecao (Luzigas): o site as vezes devolve ao GitHub uma pagina anti-bot ("Um momento, por favor...") em vez do
 tarifario. Nesse caso ficam as ultimas ofertas lidas com sucesso (data/cache_sites.json), com a data dessa leitura,
 durante ate CACHE_MAX_DIAS dias. Passado esse prazo, as ofertas saem e conta como erro.
+O mesmo vale para a Ibelectra: em dezembro de 2026 as paginas da Solucao Segura e da Solucao Conforto passaram a
+redirecionar para a lista de tarifarios (que continua a mostrar as duas ofertas), sem tabelas de precos.
 """
 import io, json, os, re, urllib.request
 from datetime import date
@@ -561,7 +563,7 @@ def da_cache(cache, chave, omie_ref, hoje):
 def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, espera=30, cache=CACHE, avisos=None,
             hoje=None):
     """Junta as ofertas em falta e retira as que nao batem com o site. Devolve (ofertas, erros).
-    Quando a Luzigas falha e ha ofertas guardadas recentes, usa-as e regista um aviso em `avisos` (nao conta como erro)."""
+    Quando a Luzigas ou a Ibelectra falham e ha ofertas guardadas recentes, usa-as e regista um aviso em `avisos` (nao conta como erro)."""
     erros, extra, da_guarda = [], [], []
     hoje = hoje or date.today()
     guardado = ler_cache(cache) if cache else {}
@@ -575,11 +577,26 @@ def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, esper
         if ja_na_erse("IBELECTRA", produto):
             continue
         try:
-            novas = ibelectra_ofertas(pedir(url).decode("utf-8", "replace"), produto, url, ficha)
+            html = pedir(url).decode("utf-8", "replace")
+            canon = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', html)
+            if canon and canon.group(1).rstrip("/") != url.rstrip("/"):
+                raise ValueError(f"a página redireciona para {canon.group(1)}, sem tabelas de preços")
+            novas = ibelectra_ofertas(html, produto, url, ficha)
             extra += novas
             log(f"site: Ibelectra Solução {produto} ({len(novas)} ofertas)")
+            guardado[f"IBELECTRA:{produto.lower()}"] = {"data": hoje.isoformat(), "ofertas": novas}
+            guardado_alterado = True
         except Exception as e:
-            erros.append(f"Ibelectra {produto}: {e}")
+            antigas = da_cache(guardado, f"IBELECTRA:{produto.lower()}", omie_ref, hoje)
+            if antigas:
+                da_guarda += antigas
+                msg = (f"Ibelectra {produto}: site indisponível ({str(e)[:160]}), ficam as {len(antigas)} ofertas "
+                       f"lidas a {antigas[0]['ini']}")
+                log(f"site: {msg}")
+                if avisos is not None:
+                    avisos.append(msg)
+            else:
+                erros.append(f"Ibelectra {produto}: {e}")
 
     for chave, ficheiro, url, nome, *resto in ENDESA:
         if ja_na_erse("END", nome.split()[1]):
