@@ -93,7 +93,7 @@ def main():
     P = dados["params"]
     ofertas = {o["id"]: o for o in dados["ofertas"] if o["f"][3] == "0" and "s" in o}
     casos = [(2, 1900), (5, 5000), (3, 3000), (0, 1000)]
-    problemas, vistos, com_novo, conhecidas, conhecidas_iec = [], 0, 0, 0, 0
+    problemas, vistos, com_novo, conhecidas, conhecidas_iec, com_reemb = [], 0, 0, 0, 0, 0
     for i, kwh in casos:
         # O simulador da ERSE so devolve as ofertas que passam nos filtros do pedido. Pedimos com os filtros
         # da calibracao e com todos os filtros invertidos, e juntamos as duas respostas.
@@ -124,18 +124,25 @@ def main():
             if not n0:
                 continue
             vistos += 1
-            if o.get("cs") and o.get("r"):
-                # Divergencia conhecida: nas ofertas com servicos obrigatorios o simulador da ERSE nao conta o reembolso
-                # (ex.: saldo Iberdrola, saldo My Repsol), embora o CSV o tenha. Nos contamos; aqui comparamos sem ele.
-                conhecidas += 1
-                n0 = {**n0, "total": n0["total"] + n0["reemb"]}
-                n1 = {**n1, "total": n1["total"] + n1["reemb"]}
             extra = extra_erse_iec(P, o, kwh, n0["ivaE"])
             if extra:
                 conhecidas_iec += 1
                 n0 = {**n0, "total": n0["total"] - extra}
                 n1 = {**n1, "total": n1["total"] - extra}
             d0, d1 = n0["total"] - erse, n1["total"] - erse
+            if o.get("cs") and o.get("r"):
+                # Divergencia conhecida: nas ofertas com servicos obrigatorios o simulador da ERSE as vezes nao conta o
+                # reembolso (ex.: saldo Iberdrola, saldo My Repsol), embora o CSV o tenha. Nos contamos sempre. Desde
+                # dezembro de 2026 ha ofertas destas em que a ERSE ja o conta (ex.: Repsol Tarifa Santander), por isso
+                # aceitam-se as duas leituras e fica a mais proxima do simulador.
+                s0, s1 = d0 + n0["reemb"], d1 + n1["reemb"]
+                if min(abs(s0), abs(s1)) < min(abs(d0), abs(d1)):
+                    conhecidas += 1
+                    n0 = {**n0, "total": n0["total"] + n0["reemb"]}
+                    n1 = {**n1, "total": n1["total"] + n1["reemb"]}
+                    d0, d1 = s0, s1
+                else:
+                    com_reemb += 1
             if o.get("d") and abs(d1) < abs(d0):
                 com_novo += 1
             dif = d0 if abs(d0) <= abs(d1) else d1
@@ -146,6 +153,7 @@ def main():
                                   {k: r.get(k) for k in r if k != "Oferta"}))
     print(f"ofertas com desconto de novo cliente em que a ERSE conta o desconto: {com_novo}")
     print(f"ofertas com servicos obrigatorios comparadas sem o reembolso (a ERSE nao o conta): {conhecidas}")
+    print(f"ofertas com servicos obrigatorios em que a ERSE conta o reembolso: {com_reemb}")
     print(f"ofertas com reembolso igual ao IEC comparadas com a regra da ERSE (conta-o duas vezes): {conhecidas_iec}")
     print(f"{vistos} comparacoes, {len(problemas)} fora da tolerancia de {tol}€")
     for p in problemas:
