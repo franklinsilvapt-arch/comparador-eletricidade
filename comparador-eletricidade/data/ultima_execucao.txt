@@ -1,2 +1,3 @@
-2026-12-06T15:41:45 ficheiro ERSE de 2026-12-03, 258 ofertas, 15 dos sites
-sem avisos
+2026-12-07T19:37:38 ficheiro ERSE de 2026-12-03, 252 ofertas, 9 dos sites
+FONTE DO SITE FALHOU: Ibelectra Conforto: Ibelectra Conforto: esperava 6 tabelas de precos, encontrei 0
+FONTE DO SITE FALHOU: Ibelectra Segura: Ibelectra Segura: esperava 6 tabelas de precos, encontrei 0

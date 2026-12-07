@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-03",
  "fonte": "ERSE, ofertas comerciais comunicadas pelos comercializadores",
- "ofertas": 231,
+ "ofertas": 225,
  "perfis": [
   {
    "id": "p1",
@@ -15,10 +15,10 @@
     "oferta": "Eletricidade DD+FE - Digital",
     "id": "EDPC_13"
    },
-   "mediana": 485.69,
-   "comercializadores": 19,
-   "ofertas": 220,
-   "abaixo_regulado": 6
+   "mediana": 489.71,
+   "comercializadores": 18,
+   "ofertas": 214,
+   "abaixo_regulado": 5
   },
   {
    "id": "p2",
@@ -32,10 +32,10 @@
     "oferta": "Eletricidade DD+FE - Digital",
     "id": "EDPC_13"
    },
-   "mediana": 1189.29,
-   "comercializadores": 19,
-   "ofertas": 220,
-   "abaixo_regulado": 9
+   "mediana": 1209.67,
+   "comercializadores": 18,
+   "ofertas": 214,
+   "abaixo_regulado": 8
   },
   {
    "id": "p3",
@@ -49,13 +49,13 @@
     "oferta": "Eletricidade DD+FE - Digital",
     "id": "EDPC_13"
    },
-   "mediana": 2661.61,
-   "comercializadores": 19,
-   "ofertas": 219,
-   "abaixo_regulado": 10
+   "mediana": 2687.29,
+   "comercializadores": 18,
+   "ofertas": 213,
+   "abaixo_regulado": 9
   }
  ],
- "comercializadores": 19,
+ "comercializadores": 18,
  "metodo": "Tarifa simples, sem tarifa social, sem ofertas indexadas e sem descontos de adesão à parte. Inclui IVA, IEC, contribuição audiovisual e taxa da DGEG.",
  "serie": [
   {
@@ -422,17 +422,17 @@
    "data": "2026-12-03",
    "p1": {
     "melhor": 402.08,
-    "mediana": 485.69,
+    "mediana": 489.71,
     "regulado": 459.62
    },
    "p2": {
     "melhor": 1017.98,
-    "mediana": 1189.29,
+    "mediana": 1209.67,
     "regulado": 1189.19
    },
    "p3": {
     "melhor": 2240.24,
-    "mediana": 2661.61,
+    "mediana": 2687.29,
     "regulado": 2665.0
    }
   }
@@ -500,17 +500,17 @@
    "data": "2026-12-03",
    "p1": {
     "melhor": 402.08,
-    "mediana": 485.69,
+    "mediana": 489.71,
     "regulado": 459.62
    },
    "p2": {
     "melhor": 1017.98,
-    "mediana": 1189.29,
+    "mediana": 1209.67,
     "regulado": 1189.19
    },
    "p3": {
     "melhor": 2240.24,
-    "mediana": 2661.61,
+    "mediana": 2687.29,
     "regulado": 2665.0
    }
   }
