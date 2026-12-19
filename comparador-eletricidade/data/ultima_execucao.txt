@@ -1,3 +1,6 @@
-2026-12-18T12:48:53 ficheiro ERSE de 2026-12-15, 264 ofertas, 15 dos sites
-FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS: Ibelectra Conforto: site indisponível (a página redireciona para https://ibelectra.com/casa/eletricidade/tarifarios/, sem tabelas de preços), ficam as 3 ofertas lidas a 06/12/2026
-FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS: Ibelectra Segura: site indisponível (a página redireciona para https://ibelectra.com/casa/eletricidade/tarifarios/, sem tabelas de preços), ficam as 3 ofertas lidas a 06/12/2026
+2026-12-19T12:15:29 ficheiro ERSE de 2026-12-18, 298 ofertas, 12 dos sites
+FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS: Ibelectra Conforto: site indisponível (Ibelectra Conforto: esperava 6 tabelas de precos, encontrei 0), ficam as 3 ofertas lidas a 06/12/2026
+FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS: Ibelectra Segura: site indisponível (Ibelectra Segura: esperava 6 tabelas de precos, encontrei 0), ficam as 3 ofertas lidas a 06/12/2026
+FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS: Luzigás Dinâmico Poupança +: site indisponível (Luzigás Dinâmico Poupança +: esperava 3 tabelas de precos (simples, bi, tri), encontrei 0 (pagina recebida: 11892 caracteres, titulo 'Um momento, por favor…', t), ficam as 2 ofertas lidas a 18/12/2026
+FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS: Luzigás Dinâmico Poupança: site indisponível (Luzigás Dinâmico Poupança: esperava 3 tabelas de precos (simples, bi, tri), encontrei 0 (pagina recebida: 11967 caracteres, titulo 'Um momento, por favor…', tex), ficam as 1 ofertas lidas a 18/12/2026
+FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS: Luzigás Dinâmico Base: site indisponível (Luzigás Dinâmico Base: esperava 3 tabelas de precos (simples, bi, tri), encontrei 0 (pagina recebida: 11964 caracteres, titulo 'Um momento, por favor…', texto '), ficam as 1 ofertas lidas a 18/12/2026
