@@ -17,6 +17,8 @@ tarifario. Nesse caso ficam as ultimas ofertas lidas com sucesso (data/cache_sit
 durante ate CACHE_MAX_DIAS dias. Passado esse prazo, as ofertas saem e conta como erro.
 O mesmo vale para a Ibelectra: em dezembro de 2026 as paginas da Solucao Segura e da Solucao Conforto passaram a
 redirecionar para a lista de tarifarios (que continua a mostrar as duas ofertas), sem tabelas de precos.
+Passado o prazo, enquanto a pagina continuar a redirecionar, as ofertas da Ibelectra ficam de fora so com aviso (nao
+conta como erro) e voltam a entrar sozinhas quando as tabelas reaparecerem. Qualquer outra falha continua a ser erro.
 """
 import io, json, os, re, urllib.request
 from datetime import date
@@ -24,6 +26,12 @@ from html.parser import HTMLParser
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
       "Accept-Language": "pt-PT,pt;q=0.9"}
+
+
+class SemPrecos(ValueError):
+    """O comercializador deixou de publicar os precos da oferta (a pagina redireciona para outra)."""
+
+
 NPOT = 13  # 1,15 a 41,4 kVA, a mesma ordem do ofertas.json
 POTS = [1.15, 2.3, 3.45, 4.6, 5.75, 6.9, 10.35, 13.8, 17.25, 20.7, 27.6, 34.5, 41.4]
 
@@ -440,6 +448,13 @@ def luzigas_tabela(tab, n_energia):
     return tf, fixos
 
 
+def luzigas_colunas(tab, nomes):
+    """Confirma pelo cabecalho que as colunas de energia estao na ordem esperada."""
+    cab = [c.lower() for c in tab[0][2:]] if tab else []
+    if len(cab) != len(nomes) or not all(re.search(n, c) for n, c in zip(nomes, cab)):
+        raise ValueError(f"Luzigás: cabecalho da tabela inesperado: {tab[0] if tab else []}")
+
+
 def luzigas_ofertas(html, chave, nome, url, omie_ref):
     tabs = [t for t in tabelas(html) if any(lin and num(lin[0]) in POTS for lin in t)]
     if len(tabs) < 3:
@@ -447,6 +462,9 @@ def luzigas_ofertas(html, chave, nome, url, omie_ref):
         inicio = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))[:200]
         raise ValueError(f"Luzigás {nome}: esperava 3 tabelas de precos (simples, bi, tri), encontrei {len(tabs)} "
                          f"(pagina recebida: {len(html)} caracteres, titulo {titulo.group(1).strip()[:80] if titulo else '-'!r}, texto {inicio!r})")
+    luzigas_colunas(tabs[0], [r"^energia ?\("])
+    luzigas_colunas(tabs[1], [r"fora d[eo] vazio", r"^energia vazio"])
+    luzigas_colunas(tabs[2], [r"ponta", r"cheia", r"^energia vazio"])
     tf_s, (e,) = luzigas_tabela(tabs[0], 1)
     tf_b, (fv, vz) = luzigas_tabela(tabs[1], 2)
     tf_t, (pt, ch, vt) = luzigas_tabela(tabs[2], 3)
@@ -454,11 +472,14 @@ def luzigas_ofertas(html, chave, nome, url, omie_ref):
         raise ValueError(f"Luzigás {nome}: potencias inesperadas nas tabelas")
     if any(abs(tf_s[p] - tf_b[p]) > 0.00005 for p in tf_b):
         raise ValueError(f"Luzigás {nome}: termo de potencia diferente entre simples e bi-horaria")
-    if not (vz < e < fv and vt < ch < pt):
+    # Na tri-horaria o vazio pode custar mais do que as cheias (desde 21/12/2026: 0,1940 e 0,1670). A ordem das colunas
+    # e confirmada pelo cabecalho, aqui so se exige que a ponta seja a mais cara.
+    if not (vz < e < fv and max(ch, vt) < pt):
         raise ValueError(f"Luzigás {nome}: ordem dos periodos horarios inesperada")
     tf = {**tf_s, **tf_t}
     texto = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
-    m_cgs = re.search(r"CGS\s*\(h\)[^0-9]*([\d,]+)\s*€/kWh", texto)
+    # Cada tarifa (simples, bi, tri) tem o seu CGS, pela ordem das tabelas: 0,01833 na simples e 0,012 nas outras
+    m_cgs = re.findall(r"CGS\s*\(h\)\s*[–-]\s*Custos do Gestor do Sistema\s*\(([\d,]+)\s*€/kWh\)", texto)
     m_k = re.search(r"K\s*=\s*([\d,]+)\s*€/kWh", texto)
     base = {"c": "LUZIGAS", "pg": "100", "ft": "10", "ct": "100", "at": "0011", "u": url, "fp": LUZIGAS_FIN,
             "m": "Fatura eletrónica e débito direto",
@@ -470,22 +491,29 @@ def luzigas_ofertas(html, chave, nome, url, omie_ref):
         "b": compacta([[tf[p], fv, vz] if 2 <= i < 10 else 0 for i, p in enumerate(POTS)], 3),
         "t": compacta([[tf[p], pt, ch, vt] if i >= 10 else 0 for i, p in enumerate(POTS)], 4),
     }]
-    if m_cgs and m_k:
-        cgs, k = num(m_cgs.group(1)), num(m_k.group(1))
-        if not (0 <= cgs < 0.05 and 0 < k < 0.1):
-            raise ValueError(f"Luzigás {nome}: K ou CGS fora do plausivel ({k}, {cgs})")
-        es = preco_formula(omie_ref, k, cgs, PERDAS_ERSE, 0, TAR_KWH["s"])
-        eb = preco_formula(omie_ref, k, cgs, PERDAS_ERSE, 0, TAR_KWH["b"])
-        et = preco_formula(omie_ref, k, cgs, PERDAS_ERSE, 0, TAR_KWH["t_alta"])
+    if m_k:
+        if len(m_cgs) < 3:
+            raise ValueError(f"Luzigás {nome}: esperava o CGS das 3 tarifas, encontrei {m_cgs}")
+        cgs_s, cgs_b, cgs_t = (num(x) for x in m_cgs[:3])
+        k = num(m_k.group(1))
+        if not all(c is not None and 0 <= c < 0.05 for c in (cgs_s, cgs_b, cgs_t)) or k is None or not 0 < k < 0.1:
+            raise ValueError(f"Luzigás {nome}: K ou CGS fora do plausivel ({k}, {m_cgs[:3]})")
+        pt_num = lambda x: f"{round(x * 1000, 2):g}".replace(".", ",")
+        cgs_txt = (f"{pt_num(cgs_s)}€/MWh" if cgs_s == cgs_b == cgs_t else
+                   f"{pt_num(cgs_s)}€/MWh na simples, {pt_num(cgs_b)}€/MWh na bi-horária e {pt_num(cgs_t)}€/MWh na tri-horária")
+        # Na formula da Luzigas o K tambem e multiplicado pelas perdas, por isso entra somado ao CGS (na MUON fica fora)
+        es = preco_formula(omie_ref, 0, cgs_s + k, PERDAS_ERSE, 0, TAR_KWH["s"])
+        eb = preco_formula(omie_ref, 0, cgs_b + k, PERDAS_ERSE, 0, TAR_KWH["b"])
+        et = preco_formula(omie_ref, 0, cgs_t + k, PERDAS_ERSE, 0, TAR_KWH["t_alta"])
         ofertas.append({
             **base, "id": f"SITE_LUZIGAS_{chave.upper()}_INDEX", "n": f"{nome} (preço indexado)", "f": "10010000",
-            "to": f"Preço indexado ao mercado: energia = (OMIE + {k * 1000:g} €/MWh de margem + {cgs * 1000:g} €/MWh de custos do gestor do sistema) "
-                  f"× (1 + perdas) + tarifa de acesso às redes. A página do tarifário permite escolher entre preço fixo e preço indexado.",
+            "to": f"Preço indexado ao mercado: energia = (OMIE + {pt_num(k)}€/MWh de margem + custos do gestor do sistema) "
+                  f"× (1 + perdas) + tarifa de acesso às redes. Custos do gestor do sistema: {cgs_txt}. A página do tarifário permite escolher entre preço fixo e preço indexado.",
             "tap": "O preço da energia tem como referência o preço médio do OMIE no mês de faturação.",
             "s": compacta([[tf[p], es[0]] if i < 10 else 0 for i, p in enumerate(POTS)], 2),
             "b": compacta([[tf[p], eb[0], eb[1]] if 2 <= i < 10 else 0 for i, p in enumerate(POTS)], 3),
             "t": compacta([[tf[p]] + et if i >= 10 else 0 for i, p in enumerate(POTS)], 4),
-            "ix": {"k": k * 1000, "cgs": cgs * 1000, "perdas": PERDAS_ERSE, "extra": 0, "fonte": "pagina"},
+            "ix": {"k": k * 1000, "cgs": [round(c * 1000, 2) for c in (cgs_s, cgs_b, cgs_t)], "perdas": PERDAS_ERSE, "extra": 0, "fonte": "pagina"},
         })
     return ofertas
 
@@ -580,7 +608,7 @@ def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, esper
             html = pedir(url).decode("utf-8", "replace")
             canon = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', html)
             if canon and canon.group(1).rstrip("/") != url.rstrip("/"):
-                raise ValueError(f"a página redireciona para {canon.group(1)}, sem tabelas de preços")
+                raise SemPrecos(f"a página redireciona para {canon.group(1)}, sem tabelas de preços")
             novas = ibelectra_ofertas(html, produto, url, ficha)
             extra += novas
             log(f"site: Ibelectra Solução {produto} ({len(novas)} ofertas)")
@@ -592,6 +620,11 @@ def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, esper
                 da_guarda += antigas
                 msg = (f"Ibelectra {produto}: site indisponível ({str(e)[:160]}), ficam as {len(antigas)} ofertas "
                        f"lidas a {antigas[0]['ini']}")
+                log(f"site: {msg}")
+                if avisos is not None:
+                    avisos.append(msg)
+            elif isinstance(e, SemPrecos):
+                msg = f"Ibelectra {produto}: fora do comparador, {e}"
                 log(f"site: {msg}")
                 if avisos is not None:
                     avisos.append(msg)
