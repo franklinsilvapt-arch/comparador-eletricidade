@@ -464,7 +464,7 @@
       'Indica o teu consumo e vê quanto pagas por mês em ' + (n ? n + ' ofertas de ' + c + ' comercializadores' : 'cada comercializador') + '. Preços comunicados à ERSE, o regulador da energia, ou lidos no site da empresa quando a ERSE ainda não tem a oferta. Atualizados todos os dias.' +
       '</div></div></div></div>' +
       '<div class="dp-meta"><div class="dp-authors">' +
-      '<a class="dp-author" href="https://www.literaciafinanceira.pt/autores/franklin-silva"><img class="dp-author-img" src="https://cdn.prod.website-files.com/67922c46c9da6bf5d9bfdf20/683ee0ae5bc67fe0ef48466e_franklin-silva.avif" alt="Franklin Silva"><span><span class="dp-author-l">Autor</span><span class="dp-author-n">Franklin C. da Silva</span></span></a>' +
+      '<a class="dp-author" href="https://www.literaciafinanceira.pt/autores/franklin-silva"><img class="dp-author-img" src="https://cdn.prod.website-files.com/67922c46c9da6bf5d9bfdf20/683ee0ae5bc67fe0ef48466e_franklin-silva.avif" alt="Franklin C. da Silva"><span><span class="dp-author-l">Autor</span><span class="dp-author-n">Franklin C. da Silva</span></span></a>' +
       '<a class="dp-author" href="https://www.literaciafinanceira.pt/autores/pedro-braz"><img class="dp-author-img" src="https://cdn.prod.website-files.com/67922c46c9da6bf5d9bfdf20/683ee0f9b80a20ec1767fab5_Pedro-Braz.avif" alt="Pedro Braz"><span><span class="dp-author-l">Revisor</span><span class="dp-author-n">Pedro Braz</span></span></a>' +
       '<span class="dp-author dp-author-date"><span class="dp-author-ico">' + ico(IC.cal) + '</span><span><span class="dp-author-l">Preços atualizados</span><span class="dp-author-n">' + (S.data ? dataPT(S.data.atualizado) : '...') + '</span></span></span>' +
       '</div></div>';
