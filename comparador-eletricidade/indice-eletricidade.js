@@ -23,7 +23,7 @@
       return '<a class="lfk-author" href="' + href + '"><span class="lfk-author-img"><img src="' + img + '" alt="' + nome + '"></span><span><span class="lfk-author-sub">' + label + '</span><span class="lfk-author-name">' + nome + "</span></span></a>";
     }
     return '<div class="lfk-row" style="justify-content:center;gap:1.5rem 2rem">' +
-      a("https://cdn.prod.website-files.com/67922c46c9da6bf5d9bfdf20/683ee0ae5bc67fe0ef48466e_franklin-silva.avif", "Autor", "Franklin Silva", "https://www.literaciafinanceira.pt/autores/franklin-silva") +
+      a("https://cdn.prod.website-files.com/67922c46c9da6bf5d9bfdf20/683ee0ae5bc67fe0ef48466e_franklin-silva.avif", "Autor", "Franklin C. da Silva", "https://www.literaciafinanceira.pt/autores/franklin-silva") +
       a("https://cdn.prod.website-files.com/67922c46c9da6bf5d9bfdf20/683ee0f9b80a20ec1767fab5_Pedro-Braz.avif", "Revisor", "Pedro Braz", "https://www.literaciafinanceira.pt/autores/pedro-braz") +
       '<div class="lfk-author"><span><span class="lfk-author-sub">Preços da ERSE de</span><span class="lfk-author-name">' + dataLonga(d.atualizado) + "</span></span></div></div>";
   }
