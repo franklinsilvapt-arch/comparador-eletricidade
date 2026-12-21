@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-18",
  "fonte": "ERSE, ofertas comerciais comunicadas pelos comercializadores",
- "ofertas": 268,
+ "ofertas": 262,
  "perfis": [
   {
    "id": "p1",
@@ -15,10 +15,10 @@
     "oferta": "Eletricidade DD+FE - Digital",
     "id": "EDPC_13"
    },
-   "mediana": 493.74,
-   "comercializadores": 19,
-   "ofertas": 257,
-   "abaixo_regulado": 5
+   "mediana": 496.83,
+   "comercializadores": 18,
+   "ofertas": 251,
+   "abaixo_regulado": 4
   },
   {
    "id": "p2",
@@ -32,10 +32,10 @@
     "oferta": "Eletricidade DD+FE - Digital",
     "id": "EDPC_13"
    },
-   "mediana": 1230.04,
-   "comercializadores": 19,
-   "ofertas": 257,
-   "abaixo_regulado": 7
+   "mediana": 1230.5,
+   "comercializadores": 18,
+   "ofertas": 251,
+   "abaixo_regulado": 6
   },
   {
    "id": "p3",
@@ -49,13 +49,13 @@
     "oferta": "Eletricidade DD+FE - Digital",
     "id": "EDPC_13"
    },
-   "mediana": 2712.97,
-   "comercializadores": 19,
-   "ofertas": 253,
-   "abaixo_regulado": 9
+   "mediana": 2739.25,
+   "comercializadores": 18,
+   "ofertas": 247,
+   "abaixo_regulado": 8
   }
  ],
- "comercializadores": 19,
+ "comercializadores": 18,
  "metodo": "Tarifa simples, sem tarifa social, sem ofertas indexadas e sem descontos de adesão à parte. Inclui IVA, IEC, contribuição audiovisual e taxa da DGEG.",
  "serie": [
   {
@@ -512,17 +512,17 @@
    "data": "2026-12-18",
    "p1": {
     "melhor": 402.08,
-    "mediana": 493.74,
+    "mediana": 496.83,
     "regulado": 459.62
    },
    "p2": {
     "melhor": 1017.98,
-    "mediana": 1230.04,
+    "mediana": 1230.5,
     "regulado": 1189.19
    },
    "p3": {
     "melhor": 2240.24,
-    "mediana": 2712.97,
+    "mediana": 2739.25,
     "regulado": 2665.0
    }
   }
