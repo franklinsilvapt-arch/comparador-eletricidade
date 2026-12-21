@@ -375,7 +375,7 @@ def main():
             avisos_sites = []
             ofertas, erros_sites = fontes_extra.aplicar(ofertas, omie_ref=dados.get("omie_ref"), avisos=avisos_sites)
             for a in avisos_sites:
-                aviso("FONTE DO SITE INDISPONÍVEL, FICAM AS OFERTAS GUARDADAS:", a)
+                aviso("AVISO DE FONTE DO SITE (não conta como erro):", a)
             for e in erros_sites:
                 aviso("FONTE DO SITE FALHOU:", e)
             if erros_sites and not erro:
