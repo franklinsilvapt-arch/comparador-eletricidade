@@ -19,8 +19,10 @@ O mesmo vale para a Ibelectra: em dezembro de 2026 as paginas da Solucao Segura 
 redirecionar para a lista de tarifarios (que continua a mostrar as duas ofertas), sem tabelas de precos.
 Passado o prazo, enquanto a pagina continuar a redirecionar, as ofertas da Ibelectra ficam de fora so com aviso (nao
 conta como erro) e voltam a entrar sozinhas quando as tabelas reaparecerem. Qualquer outra falha continua a ser erro.
+Se a pagina chegar mas o script nao aceitar o conteudo (precos ou formato inesperados), as ofertas guardadas ficam na mesma
+ate ao prazo, mas conta logo como erro: foi o que escondeu a mudanca de precos da Luzigas a 21/12/2026.
 """
-import io, json, os, re, urllib.request
+import http.client, io, json, os, re, urllib.request
 from datetime import date
 from html.parser import HTMLParser
 
@@ -30,6 +32,16 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 class SemPrecos(ValueError):
     """O comercializador deixou de publicar os precos da oferta (a pagina redireciona para outra)."""
+
+
+class SiteIndisponivel(ValueError):
+    """O site respondeu com outra pagina (ex.: verificacao anti-bot) em vez do tarifario."""
+
+
+def indisponivel(e):
+    """True quando nao houve pagina para ler (rede, anti-bot, redirecionamento); False quando a pagina chegou e o
+    conteudo nao passou nas verificacoes, que pede correcao do script."""
+    return isinstance(e, (SiteIndisponivel, SemPrecos, OSError, http.client.HTTPException))
 
 
 NPOT = 13  # 1,15 a 41,4 kVA, a mesma ordem do ofertas.json
@@ -460,7 +472,9 @@ def luzigas_ofertas(html, chave, nome, url, omie_ref):
     if len(tabs) < 3:
         titulo = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
         inicio = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))[:200]
-        raise ValueError(f"Luzigás {nome}: esperava 3 tabelas de precos (simples, bi, tri), encontrei {len(tabs)} "
+        # Sem tabelas e sem o titulo do site da Luzigas: e a pagina anti-bot. Com o titulo, o site mudou de formato.
+        tipo = ValueError if titulo and re.search("luzig", titulo.group(1), re.I) else SiteIndisponivel
+        raise tipo(f"Luzigás {nome}: esperava 3 tabelas de precos (simples, bi, tri), encontrei {len(tabs)} "
                          f"(pagina recebida: {len(html)} caracteres, titulo {titulo.group(1).strip()[:80] if titulo else '-'!r}, texto {inicio!r})")
     luzigas_colunas(tabs[0], [r"^energia ?\("])
     luzigas_colunas(tabs[1], [r"fora d[eo] vazio", r"^energia vazio"])
@@ -591,7 +605,8 @@ def da_cache(cache, chave, omie_ref, hoje):
 def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, espera=30, cache=CACHE, avisos=None,
             hoje=None):
     """Junta as ofertas em falta e retira as que nao batem com o site. Devolve (ofertas, erros).
-    Quando a Luzigas ou a Ibelectra falham e ha ofertas guardadas recentes, usa-as e regista um aviso em `avisos` (nao conta como erro)."""
+    Quando a Luzigas ou a Ibelectra falham e ha ofertas guardadas recentes, usa-as. Site indisponivel vai para `avisos` (nao conta como erro),
+    pagina recebida mas nao aceite vai para `erros`."""
     erros, extra, da_guarda = [], [], []
     hoje = hoje or date.today()
     guardado = ler_cache(cache) if cache else {}
@@ -618,10 +633,13 @@ def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, esper
             antigas = da_cache(guardado, f"IBELECTRA:{produto.lower()}", omie_ref, hoje)
             if antigas:
                 da_guarda += antigas
-                msg = (f"Ibelectra {produto}: site indisponível ({str(e)[:160]}), ficam as {len(antigas)} ofertas "
+                motivo = "site indisponível" if indisponivel(e) else "página recebida mas não aceite, rever o script"
+                msg = (f"Ibelectra {produto}: {motivo} ({str(e)[:160]}), ficam as {len(antigas)} ofertas "
                        f"lidas a {antigas[0]['ini']}")
                 log(f"site: {msg}")
-                if avisos is not None:
+                if not indisponivel(e):
+                    erros.append(msg)
+                elif avisos is not None:
                     avisos.append(msg)
             elif isinstance(e, SemPrecos):
                 msg = f"Ibelectra {produto}: fora do comparador, {e}"
@@ -669,10 +687,13 @@ def aplicar(ofertas, pedir=get, log=print, omie_ref=None, pedir_json=None, esper
                 antigas = da_cache(guardado, f"LUZIGAS:{chave}", omie_ref, hoje)
                 if antigas:
                     da_guarda += antigas
-                    msg = (f"Luzigás {nome}: site indisponível ({str(e)[:160]}), ficam as {len(antigas)} ofertas "
+                    motivo = "site indisponível" if indisponivel(e) else "página recebida mas não aceite, rever o script"
+                    msg = (f"Luzigás {nome}: {motivo} ({str(e)[:160]}), ficam as {len(antigas)} ofertas "
                            f"lidas a {antigas[0]['ini']}")
                     log(f"site: {msg}")
-                    if avisos is not None:
+                    if not indisponivel(e):
+                        erros.append(msg)
+                    elif avisos is not None:
                         avisos.append(msg)
                 else:
                     erros.append(f"Luzigás {nome}: {e}")

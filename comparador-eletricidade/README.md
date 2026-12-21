@@ -30,7 +30,9 @@ Se a ERSE voltar a publicar a oferta, fica a versão da ERSE. As ofertas lidas d
 
 O script também compara algumas ofertas da ERSE com o site (hoje: YES Energy #SMARTLIVING). Se o preço não bater, a oferta sai do comparador até a diferença desaparecer.
 
-Qualquer falha de leitura deixa essa oferta de fora e faz o workflow terminar com erro (aviso por email do GitHub). As restantes ofertas são publicadas na mesma.
+Na Luzigás e na Ibelectra, quando o site está indisponível (rede, página anti-bot), ficam as últimas ofertas lidas durante até 14 dias, só com aviso. Se a página chegar mas os preços ou o formato não forem aceites, também ficam as últimas ofertas lidas, mas o workflow termina logo com erro.
+
+Qualquer outra falha de leitura deixa essa oferta de fora e faz o workflow terminar com erro (aviso por email do GitHub). As restantes ofertas são publicadas na mesma.
 
 ## Tarifas indexadas e preços OMIE (scripts/omie.py)
 
