@@ -439,6 +439,19 @@ LUZIGAS = [
     ("poupanca", "Dinâmico Poupança", "https://www.luzigas.pt/plano-luz-tarifario-dinamico-poupanca/"),
     ("base", "Dinâmico Base", "https://www.luzigas.pt/plano-luz-tarifario-dinamico-base/"),
 ]
+# Os tres "planos" sao modalidades de pagamento da mesma tarifa (email da Luzigas de 22/12/2026):
+# Poupanca + = debito direto e fatura eletronica; Poupanca = so uma das duas; Base = multibanco e fatura em papel.
+LUZIGAS_MODAL = {
+    "poupancamais": ("100", "10", "Débito direto e fatura eletrónica"),
+    "poupanca": ("110", "11", "Débito direto ou fatura eletrónica (só uma das duas)"),
+    "base": ("010", "01", "Pagamento por referência Multibanco e fatura em papel"),
+}
+# Os precos da pagina ja incluem a TAR, mas nao o CGS (custos do gestor do sistema), que a Luzigas soma a parte por ser
+# variavel. Valor atual indicado pela Luzigas por email a 22/12/2026, em EUR/kWh, igual nas tres tarifas.
+LUZIGAS_CGS = 0.02
+# CGS que a pagina mostrava a 21/12/2026 (simples, bi, tri). Se mudarem, a Luzigas atualizou o CGS e LUZIGAS_CGS
+# tem de ser confirmado de novo: o workflow da erro.
+LUZIGAS_CGS_PAGINA = {"poupancamais": (0.01833, 0.012, 0.012), "poupanca": (0.01833, 0.012, 0.012), "base": (0.012, 0.012, 0.012)}
 LUZIGAS_FIN = "https://www.luzigas.pt/wp-content/uploads/2026/06/Ficha-FIN-Poupanc%CC%A7a-.pdf"
 
 
@@ -495,12 +508,20 @@ def luzigas_ofertas(html, chave, nome, url, omie_ref):
     # Cada tarifa (simples, bi, tri) tem o seu CGS, pela ordem das tabelas: 0,01833 na simples e 0,012 nas outras
     m_cgs = re.findall(r"CGS\s*\(h\)\s*[–-]\s*Custos do Gestor do Sistema\s*\(([\d,]+)\s*€/kWh\)", texto)
     m_k = re.search(r"K\s*=\s*([\d,]+)\s*€/kWh", texto)
-    base = {"c": "LUZIGAS", "pg": "100", "ft": "10", "ct": "100", "at": "0011", "u": url, "fp": LUZIGAS_FIN,
-            "m": "Fatura eletrónica e débito direto",
+    pg, ft, modal = LUZIGAS_MODAL[chave]
+    cgs_pag = tuple(num(x) for x in m_cgs[:3])
+    if cgs_pag != LUZIGAS_CGS_PAGINA[chave]:
+        raise ValueError(f"Luzigás {nome}: o CGS da página mudou de {LUZIGAS_CGS_PAGINA[chave]} para {cgs_pag}, "
+                         f"confirmar o valor de LUZIGAS_CGS ({LUZIGAS_CGS} €/kWh)")
+    c = LUZIGAS_CGS
+    e, fv, vz, pt, ch, vt = (round(x + c, 5) for x in (e, fv, vz, pt, ch, vt))
+    base = {"c": "LUZIGAS", "pg": pg, "ft": ft, "ct": "100", "at": "0011", "u": url, "fp": LUZIGAS_FIN,
+            "m": modal,
             "tfi": "Contrato com período inicial de 12 meses, com renovação automática (ficha de informação normalizada)."}
     ofertas = [{
         **base, "id": f"SITE_LUZIGAS_{chave.upper()}_FIXO", "n": f"{nome} (preço fixo)", "f": "10000000",
-        "to": "Preço fixo. A página do tarifário permite escolher entre preço fixo e preço indexado ao mercado.",
+        "to": f"Preço fixo. Os preços de energia incluem o CGS (custos do gestor do sistema), que a Luzigás soma à parte por ser variável "
+              f"({str(c).replace('.', ',')}€/kWh em dezembro de 2026). A página do tarifário permite escolher entre preço fixo e preço indexado ao mercado.",
         "s": compacta([[tf[p], e] if i < 10 else 0 for i, p in enumerate(POTS)], 2),
         "b": compacta([[tf[p], fv, vz] if 2 <= i < 10 else 0 for i, p in enumerate(POTS)], 3),
         "t": compacta([[tf[p], pt, ch, vt] if i >= 10 else 0 for i, p in enumerate(POTS)], 4),
