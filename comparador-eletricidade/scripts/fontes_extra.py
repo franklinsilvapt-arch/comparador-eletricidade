@@ -449,9 +449,9 @@ LUZIGAS_MODAL = {
 # Os precos da pagina ja incluem a TAR, mas nao o CGS (custos do gestor do sistema), que a Luzigas soma a parte por ser
 # variavel. Valor atual indicado pela Luzigas por email a 22/12/2026, em EUR/kWh, igual nas tres tarifas.
 LUZIGAS_CGS = 0.02
-# CGS que a pagina mostrava a 21/12/2026 (simples, bi, tri). Se mudarem, a Luzigas atualizou o CGS e LUZIGAS_CGS
+# CGS que a pagina mostrava a 23/12/2026 (simples, bi, tri). Se mudarem, a Luzigas atualizou o CGS e LUZIGAS_CGS
 # tem de ser confirmado de novo: o workflow da erro.
-LUZIGAS_CGS_PAGINA = {"poupancamais": (0.01833, 0.012, 0.012), "poupanca": (0.01833, 0.012, 0.012), "base": (0.012, 0.012, 0.012)}
+LUZIGAS_CGS_PAGINA = {"poupancamais": (0.01833, 0.01833, 0.01833), "poupanca": (0.01833, 0.01833, 0.01833), "base": (0.012, 0.012, 0.012)}
 LUZIGAS_FIN = "https://www.luzigas.pt/wp-content/uploads/2026/06/Ficha-FIN-Poupanc%CC%A7a-.pdf"
 
 
@@ -505,7 +505,7 @@ def luzigas_ofertas(html, chave, nome, url, omie_ref):
         raise ValueError(f"Luzigás {nome}: ordem dos periodos horarios inesperada")
     tf = {**tf_s, **tf_t}
     texto = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
-    # Cada tarifa (simples, bi, tri) tem o seu CGS, pela ordem das tabelas: 0,01833 na simples e 0,012 nas outras
+    # Cada tarifa (simples, bi, tri) tem o seu CGS, pela ordem das tabelas (desde 23/12/2026 igual nas tres)
     m_cgs = re.findall(r"CGS\s*\(h\)\s*[–-]\s*Custos do Gestor do Sistema\s*\(([\d,]+)\s*€/kWh\)", texto)
     m_k = re.search(r"K\s*=\s*([\d,]+)\s*€/kWh", texto)
     pg, ft, modal = LUZIGAS_MODAL[chave]
