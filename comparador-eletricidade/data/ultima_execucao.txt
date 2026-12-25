@@ -1,3 +1,3 @@
-2026-12-24T13:55:31 ficheiro ERSE de 2026-12-24, 292 ofertas, 6 dos sites
+2026-12-25T13:49:23 ficheiro ERSE de 2026-12-24, 292 ofertas, 6 dos sites
 AVISO DE FONTE DO SITE (não conta como erro): Ibelectra Conforto: fora do comparador, a página redireciona para https://ibelectra.com/casa/eletricidade/tarifarios/, sem tabelas de preços
 AVISO DE FONTE DO SITE (não conta como erro): Ibelectra Segura: fora do comparador, a página redireciona para https://ibelectra.com/casa/eletricidade/tarifarios/, sem tabelas de preços
