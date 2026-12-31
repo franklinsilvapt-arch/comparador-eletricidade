@@ -1,3 +1,4 @@
-2026-12-30T14:21:53 ficheiro ERSE de 2026-12-30, 291 ofertas, 6 dos sites
+2026-12-31T14:34:08 ficheiro ERSE de 2026-12-30, 291 ofertas, 6 dos sites
+CALIBRACAO FALHOU, ficam os parametros anteriores: mercado regulado em falta na resposta do simulador
 AVISO DE FONTE DO SITE (não conta como erro): Ibelectra Conforto: fora do comparador, a página redireciona para https://ibelectra.com/casa/eletricidade/tarifarios/, sem tabelas de preços
 AVISO DE FONTE DO SITE (não conta como erro): Ibelectra Segura: fora do comparador, a página redireciona para https://ibelectra.com/casa/eletricidade/tarifarios/, sem tabelas de preços
