@@ -470,6 +470,20 @@
       '</div></div>';
   }
 
+  /* Aviso quando a ERSE ainda nao publicou o ficheiro novo e os precos ja passaram da validade (tipico no inicio do ano ou do trimestre).
+     So aparece se a tarifa regulada ou mais de 10% das ofertas estiverem fora de prazo. Desaparece sozinho com o ficheiro novo. */
+  function avisoValidade() {
+    var d = new Date(), hoje = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(), n = 0, ult = 0, reg = false;
+    S.data.ofertas.forEach(function (o) {
+      var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(o.fim || ''), f = m ? +(m[3] + m[2] + m[1]) : 0;
+      if (!f || f >= hoje) return;
+      n++; if (f > ult) ult = f; if (o.c === 'TUR') reg = true;
+    });
+    if (!reg && n <= S.data.ofertas.length * 0.1) return '';
+    var ano = Math.floor(ult / 10000), mes = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][Math.floor(ult / 100) % 100 - 1];
+    return '<p class="dp-form-note el-idx-nota is-on" role="status">A ERSE ainda está a atualizar as ofertas' + (d.getFullYear() > ano ? ' de ' + d.getFullYear() : '') + '. Alguns preços são de ' + mes + ' de ' + ano + (reg ? ', incluindo os da tarifa regulada' : '') + '.</p>';
+  }
+
   function tarifaDisponivel(k) {
     if (k === 'auto') return true;
     return S.data.ofertas.some(function (o) { return o[k] && o[k][S.pot]; });
@@ -590,7 +604,7 @@
       var soMelhor = S.ver !== 'todas' && !S.com;
       banner = '<p class="el-banner">' + (refTot && nMais ? '🎉 Há <b>' + nMais + '</b> ' + (nMais === 1 ? 'oferta mais barata' : 'ofertas mais baratas') + ' do que ' + (meu && temp ? 'o teu tarifário sem o desconto' : 'a tua') : 'Há <b>' + res.nOfertas + '</b> ofertas para o teu consumo') + (soMelhor ? '. Mostramos a melhor de cada comercializador ↓' : ' ↓') + '</p>';
     }
-    root.innerHTML = cabecalho() + (faixa ? faixa + ANALISE : '') +
+    root.innerHTML = cabecalho() + avisoValidade() + (faixa ? faixa + ANALISE : '') +
       (faixa ? '' : '<div class="dp-card is-open"><button type="button" class="dp-card-toggle" data-cardtoggle aria-expanded="true"' + (S.calculado ? '' : ' disabled') + '><span><span class="dp-card-toggle-t">Consumo, potência e tarifa</span><span class="dp-card-toggle-s">' + resumo + '</span></span>' + (S.calculado ? CARET : '') + '</button>' +
       '<div class="dp-card-body"><div class="el-vias">' +
       '<section class="el-via el-via-pdf"><div class="el-via-h"><span class="el-via-t">Carregar a fatura em PDF</span><span class="el-via-s">Lemos o consumo, a potência, a tarifa e o que pagas hoje.</span></div>' +
