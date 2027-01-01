@@ -1,61 +1,61 @@
 {
- "atualizado": "2026-12-30",
+ "atualizado": "2027-01-01",
  "fonte": "ERSE, ofertas comerciais comunicadas pelos comercializadores",
- "ofertas": 261,
+ "ofertas": 205,
  "perfis": [
   {
    "id": "p1",
    "label": "Casal sem filhos",
    "potencia": 3.45,
    "kwh": 1900,
-   "regulado": 459.62,
+   "regulado": 468.96,
    "melhor": {
-    "total": 402.08,
-    "comercializador": "EDP",
-    "oferta": "Eletricidade DD+FE - Digital",
-    "id": "EDPC_13"
+    "total": 424.67,
+    "comercializador": "Goldenergy",
+    "oferta": "Monoeletrico ACP+",
+    "id": "GOLD_05"
    },
-   "mediana": 493.74,
-   "comercializadores": 17,
-   "ofertas": 250,
-   "abaixo_regulado": 4
+   "mediana": 486.22,
+   "comercializadores": 12,
+   "ofertas": 194,
+   "abaixo_regulado": 3
   },
   {
    "id": "p2",
    "label": "Casal com 2 filhos",
    "potencia": 6.9,
    "kwh": 5000,
-   "regulado": 1189.19,
+   "regulado": 1208.57,
    "melhor": {
-    "total": 1017.98,
+    "total": 1065.17,
     "comercializador": "EDP",
     "oferta": "Eletricidade DD+FE - Digital",
     "id": "EDPC_13"
    },
-   "mediana": 1230.04,
-   "comercializadores": 17,
-   "ofertas": 250,
-   "abaixo_regulado": 6
+   "mediana": 1236.61,
+   "comercializadores": 12,
+   "ofertas": 194,
+   "abaixo_regulado": 3
   },
   {
    "id": "p3",
    "label": "Casal com 4 filhos",
    "potencia": 13.8,
    "kwh": 10900,
-   "regulado": 2665.0,
+   "regulado": 2707.47,
    "melhor": {
-    "total": 2240.24,
-    "comercializador": "EDP",
-    "oferta": "Eletricidade DD+FE - Digital",
-    "id": "EDPC_13"
+    "total": 2306.96,
+    "comercializador": "Goldenergy",
+    "oferta": "Monoeletrico ACP+",
+    "id": "GOLD_05"
    },
-   "mediana": 2712.97,
-   "comercializadores": 17,
-   "ofertas": 246,
-   "abaixo_regulado": 8
+   "mediana": 2782.92,
+   "comercializadores": 12,
+   "ofertas": 193,
+   "abaixo_regulado": 5
   }
  ],
- "comercializadores": 17,
+ "comercializadores": 12,
  "metodo": "Tarifa simples, sem tarifa social, sem ofertas indexadas e sem descontos de adesão à parte. Inclui IVA, IEC, contribuição audiovisual e taxa da DGEG.",
  "serie": [
   {
@@ -615,6 +615,24 @@
     "mediana": 2712.97,
     "regulado": 2665.0
    }
+  },
+  {
+   "data": "2027-01-01",
+   "p1": {
+    "melhor": 424.67,
+    "mediana": 486.22,
+    "regulado": 468.96
+   },
+   "p2": {
+    "melhor": 1065.17,
+    "mediana": 1236.61,
+    "regulado": 1208.57
+   },
+   "p3": {
+    "melhor": 2306.96,
+    "mediana": 2782.92,
+    "regulado": 2707.47
+   }
   }
  ],
  "edicoes": [
@@ -692,6 +710,25 @@
     "melhor": 2240.24,
     "mediana": 2687.29,
     "regulado": 2665.0
+   }
+  },
+  {
+   "mes": "2027-01",
+   "data": "2027-01-01",
+   "p1": {
+    "melhor": 424.67,
+    "mediana": 486.22,
+    "regulado": 468.96
+   },
+   "p2": {
+    "melhor": 1065.17,
+    "mediana": 1236.61,
+    "regulado": 1208.57
+   },
+   "p3": {
+    "melhor": 2306.96,
+    "mediana": 2782.92,
+    "regulado": 2707.47
    }
   }
  ]
