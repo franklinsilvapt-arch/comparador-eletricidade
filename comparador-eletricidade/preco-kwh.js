@@ -30,7 +30,7 @@
   function params(d) {
     var P = d.params || {};
     POTS = d.pots || [1.15, 2.3, 3.45, 4.6, 5.75, 6.9, 10.35, 13.8, 17.25, 20.7, 27.6, 34.5, 41.4];
-    TAR_POT = P.TAR_POT || [0.0573, 0.1145, 0.1718];
+    TAR_POT = P.TAR_POT || [0.0539, 0.1079, 0.1618];
     IEC = P.IEC != null ? P.IEC : 0.001;
     CAV = P.CAV != null ? P.CAV : 2.85;
     KWH_IVA6 = P.KWH_IVA6 || 200;

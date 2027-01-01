@@ -13,18 +13,18 @@
   /* Copia do repositorio servida pelo jsDelivr: usada se o GitHub Pages falhar (como na avaria de 6/10/2026). Pode ter ate 12 h de atraso. */
   var BASE_ALT = 'https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/comparador-eletricidade@main/comparador-eletricidade/';
 
-  /* ---------- Parametros regulados (ERSE, 2026) ---------- */
+  /* ---------- Parametros regulados (ERSE, 2027) ---------- */
   var POTS = [1.15, 2.3, 3.45, 4.6, 5.75, 6.9, 10.35, 13.8, 17.25, 20.7, 27.6, 34.5, 41.4];
   /* Termo fixo das tarifas de acesso as redes em BTN, EUR/dia (so e preciso ate 3,45 kVA, onde tem IVA a 6%) */
-  var TAR_POT = [0.0573, 0.1145, 0.1718];
+  var TAR_POT = [0.0539, 0.1079, 0.1618];
   var IEC = 0.001;            /* imposto especial de consumo, EUR/kWh */
   var CAV = 2.85;             /* contribuicao audiovisual, EUR/mes */
   var KWH_IVA6 = 200, KWH_IVA6_FAM = 300; /* kWh por 30 dias com IVA a 6%, potencias ate 6,9 kVA */
-  /* Tarifa social 2026 (ERSE): desconto no termo fixo em EUR/dia por potencia (1,15 a 6,9 kVA) e na energia em EUR/kWh
+  /* Tarifa social 2027 (ERSE): desconto no termo fixo em EUR/dia por potencia (1,15 a 6,9 kVA) e na energia em EUR/kWh
      (igual em todos os periodos horarios), isencao do IEC e contribuicao audiovisual reduzida para 1 EUR/mes.
      Valores iguais aos que o simulador da ERSE aplica a todas as ofertas. */
-  var TS_POT = [0.0361, 0.0722, 0.1083, 0.1444, 0.1806, 0.2166];
-  var TS_KWH = 0.0468, CAV_TS = 1, IEC_TS = 0;
+  var TS_POT = [0.0366, 0.0734, 0.11, 0.1467, 0.1834, 0.2201];
+  var TS_KWH = 0.0499, CAV_TS = 1, IEC_TS = 0;
   var CAV_MIN_KWH = 400;      /* abaixo deste consumo anual nao se paga contribuicao audiovisual */
   /* Taxa de exploracao da DGEG, EUR/mes com IVA a 23%. O simulador da ERSE nao a conta, mas vem em todas as faturas. */
   var DGEG = 0.07;
@@ -644,7 +644,7 @@
       '<p class="dp-foot">Preços de todas as ofertas de eletricidade para clientes domésticos comunicadas pelos comercializadores à <a href="https://simuladorprecos.erse.pt/" target="_blank" rel="noopener">ERSE</a>, atualizados a ' + dataPT(S.data.atualizado) + ', para Portugal continental. Ficam de fora os pacotes de eletricidade com gás. ' +
       'A fatura inclui energia, potência, IVA, imposto especial de consumo, contribuição audiovisual e taxa de exploração da DGEG (0,07€ por mês mais IVA). Segue a metodologia do simulador de preços da ERSE, que não conta esta taxa. Quando uma oferta em vigor ainda não está no ficheiro da ERSE, os preços são lidos todos os dias no site do comercializador e a oferta mostra essa fonte. A fatura por mês é a média do ano (o total anual a dividir por 12), por isso uma fatura real de 30 ou 31 dias pode diferir alguns cêntimos. Quando o consumo vem de uma única fatura, lembra-te de que um mês de inverno ou de verão pode estar longe da média do ano. ' +
       'Nas tarifas indexadas, a fatura é uma estimativa: os preços comunicados à ERSE são ajustados ao preço médio do mercado grossista (<a href="https://www.omie.es/pt/market-results/daily/daily-market/day-ahead-price" target="_blank" rel="noopener">OMIE</a>) dos últimos 30 dias, por período horário. A fatura real sobe e desce com o mercado todos os meses. Por defeito ficam de fora; o botão "Só preço fixo" mostra-as. ' +
-      'Com a opção "Tenho tarifa social", os preços levam o <a href="https://www.erse.pt/media/02gh5y04/tarifa-social-eletricidade-jan2026.pdf" target="_blank" rel="noopener">desconto fixado pela ERSE para 2026</a> (33,8% sobre a tarifa regulada), a isenção do imposto especial de consumo e a contribuição audiovisual reduzida. Os descontos de novo cliente valem só no primeiro ano. Confirma sempre as condições no site do comercializador antes de mudares.</p>';
+      'Com a opção "Tenho tarifa social", os preços levam o <a href="https://www.erse.pt/media/wmymmsmy/comunicado_tse_2027_vfinal.pdf" target="_blank" rel="noopener">desconto fixado pela ERSE para 2027</a> (33,8% sobre a tarifa regulada), a isenção do imposto especial de consumo e a contribuição audiovisual reduzida. Os descontos de novo cliente valem só no primeiro ano. Confirma sempre as condições no site do comercializador antes de mudares.</p>';
   }
 
   /* ---------- Eventos ---------- */
