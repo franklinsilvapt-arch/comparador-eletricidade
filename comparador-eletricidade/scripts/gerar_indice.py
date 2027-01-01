@@ -45,7 +45,7 @@ def custo(d, o, i, kwh, k="s", novo=False):
         if not x:
             return None  # sem preco nesta potencia: a oferta nao existe aqui
         vals.append(x)
-    TAR = P.get("TAR_POT", [0.0573, 0.1145, 0.1718]); IEC = P.get("IEC", 0.001); CAV = P.get("CAV", 2.85)
+    TAR = P.get("TAR_POT", [0.0539, 0.1079, 0.1618]); IEC = P.get("IEC", 0.001); CAV = P.get("CAV", 2.85)
     KIVA = P.get("KWH_IVA6", 200); CAVMIN = P.get("CAV_MIN_KWH", 400)
     pot = pots[i]
     tar_dia = TAR[i] if i < len(TAR) else 0

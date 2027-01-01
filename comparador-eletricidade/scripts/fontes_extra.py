@@ -333,11 +333,11 @@ def endesa_ofertas(chave, ficheiro, url, nome, renov, pg, ft, ct, modal, nota_de
 
 
 # ---------------------------------------------------------------------------
-# Tarifas de acesso as redes em BTN 2026 (ERSE, Diretiva n.o 10/2025), EUR/kWh, sem IVA.
+# Tarifas de acesso as redes em BTN 2027 (ERSE, Diretiva n.o 7/2026), EUR/kWh, sem IVA.
 # Usadas nas ofertas indexadas por formula, em que o comercializador soma a TAR ao preco de mercado.
-# Fonte: https://www.erse.pt/media/lamnmp31/diretiva-erse-10-2025-tep-se-2026.pdf (tabela "Tarifa de acesso as redes em BTN").
+# Fonte: https://www.erse.pt/media/m12pdhw4/diretiva-erse-7-2026-tep-se-2027.pdf (tabela "Tarifa de acesso as redes em BTN").
 # ---------------------------------------------------------------------------
-TAR_KWH = {"s": [0.0607], "b": [0.0835, 0.0158], "t": [0.2452, 0.0412, 0.0158], "t_alta": [0.2457, 0.0524, 0.0150]}
+TAR_KWH = {"s": [0.0457], "b": [0.0609, 0.0150], "t": [0.1658, 0.0333, 0.0150], "t_alta": [0.1758, 0.0433, 0.0150]}
 PERDAS_ERSE = 0.16  # coeficiente medio de perdas em BTN usado nas formulas (a MUON fixa 16,39% na ficha)
 
 
